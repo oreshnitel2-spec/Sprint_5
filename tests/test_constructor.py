@@ -9,7 +9,7 @@ import locators
 class TestConstructor:
 
 
-    def test_scroll_to_section_successful(self, driver_chrome):
+    def test_scroll_to_buns_section_successful(self, driver_chrome):
         driver = driver_chrome
         driver.find_element(By.XPATH, locators.SOUSES_BUTTON).click()
         driver.find_element(By.XPATH, locators.BUNS_BUTTON).click()
