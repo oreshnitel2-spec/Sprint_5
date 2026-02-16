@@ -4,12 +4,12 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions
 import pytest
 import locators
-from data import login_data
+from data import login_data 
+from data import urls
 
 @pytest.fixture
 def login_user(driver_chrome):
     driver = driver_chrome
-    driver.get("https://stellarburgers.education-services.ru/")
     driver.find_element(By.XPATH, locators.MAIN_LOGIN_BUTTON).click()
     driver.find_element(By.XPATH, locators.EMAIL_INPUT_LOGIN).send_keys(login_data.USER_LOGIN)
     driver.find_element(By.XPATH, locators.PASSWORD_INPUT_LOGIN).send_keys(login_data.USER_PASSWORD)
@@ -20,6 +20,6 @@ def login_user(driver_chrome):
 @pytest.fixture
 def driver_chrome():
     driver = webdriver.Chrome()
-    driver.get("https://stellarburgers.education-services.ru/")
+    driver.get(urls.BASE_URL)
     yield driver
     driver.quit()
